@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillPulse Assess — Student Assessment &amp; Trainer Monitoring</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Login / Register Overlay -->
+    <div id="auth-screen" class="auth-screen" hidden></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" id="brand-logo"></div>
+        <div class="brand-text">
+          <div class="brand-name">SkillPulse</div>
+          <div class="brand-sub">Assessment &amp; Monitor</div>
+        </div>
+        <button class="sidebar-close-btn" id="sidebar-close-btn" title="Close menu" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <div class="role-card" id="sidebar-role-card"></div>
+
+      <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="sync-indicator" id="sync-indicator">
+          <span class="pulse-dot green"></span>
+          <span>Live Multi-Tab Sync</span>
+        </div>
+        <button class="btn-ghost-dark" id="reset-demo-btn" title="Reset sample data to defaults">
+          Reset Demo Data
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Main Column -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu"></button>
+          <div class="topbar-title-wrap">
+            <h1 class="topbar-title" id="topbar-title">Dashboard</h1>
+            <p class="topbar-subtitle" id="topbar-subtitle">Institute-wide overview across 12 technical departments</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box" id="global-search-wrap">
+            <span class="search-icon" id="search-icon-slot"></span>
+            <input type="search" id="global-search" placeholder="Search assessments, students, codes..." autocomplete="off" />
+          </div>
+
+          <div class="role-switcher" role="group" aria-label="Switch portal role">
+            <button class="role-pill active" data-role="trainer">Trainer</button>
+            <button class="role-pill" data-role="student">Student</button>
+          </div>
+
+          <div id="user-context-wrap" class="user-context-wrap"></div>
+
+          <button class="icon-btn notif-btn" id="notif-btn" title="Live Alerts &amp; Activity" aria-label="Notifications">
+            <span id="bell-icon-slot"></span>
+            <span class="notif-badge" id="notif-badge" hidden>0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live Broadcast / Alert Banner -->
+      <div id="global-banner" class="global-banner" hidden></div>
+
+      <!-- Main Scrollable View -->
+      <main id="view-root" class="view-root" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Full-Screen Proctored Exam Overlay -->
+  <div id="exam-overlay" class="exam-overlay" hidden></div>
+
+  <!-- Slide-over Drawer / Modal Root -->
+  <div id="modal-root" class="modal-root" hidden></div>
+
+  <!-- Notification Panel -->
+  <div id="notif-panel" class="notif-panel" hidden></div>
+
+  <!-- Toast Stack -->
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Ordered classic scripts so app works both via file:// and http:// -->
+  <script src="data.js"></script>
+  <script src="api.js"></script>
+  <script src="store.js"></script>
+  <script src="charts.js"></script>
+  <script src="views-trainer.js"></script>
+  <script src="views-student.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+# ============================================================================
+# Render.com Blueprint — One-Click Public HTTPS Deployment
+# Push this repository to GitHub, then in Render: New -> Blueprint -> Select repo
+# ============================================================================
+services:
+  - type: web
+    name: skillpulse-assess
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/departments
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: postgres
+      - key: APP_JWT_SECRET
+        generateValue: true
+      - key: DB_HOST
+        fromDatabase:
+          name: skillpulse-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: skillpulse-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: skillpulse-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: skillpulse-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: skillpulse-db
+          property: password
+
+databases:
+  - name: skillpulse-db
+    databaseName: skillpulse
+    user: skillpulse
+    plan: starter

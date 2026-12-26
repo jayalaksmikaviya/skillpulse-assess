@@ -1,0 +1,44 @@
+# ============================================================================
+# SkillPulse Assess — Self-Hosted Production Stack (Spring Boot + PostgreSQL)
+# Run: docker compose up --build -d
+# ============================================================================
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: skillpulse-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: skillpulse
+      POSTGRES_USER: skillpulse
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-SkillPulseDb2026!}
+    ports:
+      - "5432:5432"
+    volumes:
+      - skillpulse_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skillpulse -d skillpulse"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: skillpulse-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      SPRING_PROFILES_ACTIVE: postgres
+      DB_URL: jdbc:postgresql://postgres:5432/skillpulse
+      DB_USERNAME: skillpulse
+      DB_PASSWORD: ${DB_PASSWORD:-SkillPulseDb2026!}
+      APP_JWT_SECRET: ${APP_JWT_SECRET:-ChangeThisToARandom64CharSecretBeforeGoingLive2026!}
+
+volumes:
+  skillpulse_pgdata:
